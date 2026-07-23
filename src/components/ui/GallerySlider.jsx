@@ -35,18 +35,18 @@ const GallerySlider = ({ images }) => {
   }
 
   return (
-    <section className="py-16 bg-gray-50">
+    <section className="py-16 bg-[#0f172a]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">
             Our Gallery
           </p>
-          <h2 className="text-4xl font-bold text-secondary">
+          <h2 className="text-4xl font-bold text-white">
             Premium Tile Installations
           </h2>
         </div>
 
-        <div className="relative overflow-hidden rounded-2xl">
+        <div className="relative overflow-hidden rounded-2xl border border-white/10">
           <div className="relative h-[70vh] min-h-[400px]">
             {images.map((image, index) => (
               <motion.div
@@ -76,18 +76,18 @@ const GallerySlider = ({ images }) => {
 
           <button 
             onClick={prevSlide}
-            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white transition-colors z-10"
+            className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-[#1e293b]/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-[#1e293b] transition-colors z-10"
             aria-label="Previous slide"
           >
-            <ArrowLeft className="text-gray-800" size={24} />
+            <ArrowLeft className="text-white" size={24} />
           </button>
           
           <button 
             onClick={nextSlide}
-            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/80 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-white transition-colors z-10"
+            className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-[#1e293b]/90 backdrop-blur-sm p-3 rounded-full shadow-lg hover:bg-[#1e293b] transition-colors z-10"
             aria-label="Next slide"
           >
-            <ArrowRight className="text-gray-800" size={24} />
+            <ArrowRight className="text-white" size={24} />
           </button>
 
           <div className="absolute bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-2">
@@ -102,7 +102,7 @@ const GallerySlider = ({ images }) => {
                   }, 500)
                 }}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${
-                  index === currentIndex ? 'bg-primary w-8' : 'bg-gray-300'
+                  index === currentIndex ? 'bg-primary w-8' : 'bg-gray-500'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
               />

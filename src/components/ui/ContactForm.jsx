@@ -51,6 +51,7 @@ const ContactForm = () => {
           onChange={handleChange}
           placeholder="John Doe"
           required
+          icon={null}
         />
         <Input
           label="Email Address"
@@ -60,6 +61,7 @@ const ContactForm = () => {
           onChange={handleChange}
           placeholder="john@example.com"
           required
+          icon={null}
         />
       </div>
 
@@ -70,6 +72,7 @@ const ContactForm = () => {
           value={formData.phone}
           onChange={handleChange}
           placeholder="+1 (555) 123-4567"
+          icon={null}
         />
         <Input
           label="Company Name"
@@ -77,18 +80,19 @@ const ContactForm = () => {
           value={formData.company}
           onChange={handleChange}
           placeholder="Your Company"
+          icon={null}
         />
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-secondary mb-2">
+        <label className="block text-sm font-semibold text-gray-300 mb-2">
           Product Interest
         </label>
         <select
           name="product"
           value={formData.product}
           onChange={handleChange}
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50"
+          className="w-full px-4 py-3 bg-[#1e293b] border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white"
         >
           <option value="">Select a product category</option>
           <option value="floor-tiles">Floor Tiles</option>
@@ -100,8 +104,8 @@ const ContactForm = () => {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-secondary mb-2">
-          Message <span className="text-red-500">*</span>
+        <label className="block text-sm font-semibold text-gray-300 mb-2">
+          Message <span className="text-red-400">*</span>
         </label>
         <textarea
           name="message"
@@ -110,7 +114,7 @@ const ContactForm = () => {
           placeholder="Tell us about your requirements..."
           rows={5}
           required
-          className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
+          className="w-full px-4 py-3 bg-[#1e293b] border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white resize-none"
         />
       </div>
 
@@ -127,7 +131,7 @@ const ContactForm = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-green-100 text-green-700 rounded-lg"
+          className="p-4 bg-[#1e293b] text-green-400 border border-green-500/20 rounded-lg"
         >
           Thank you! Your inquiry has been submitted successfully. We'll get back to you soon.
         </motion.div>
@@ -137,7 +141,7 @@ const ContactForm = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-red-100 text-red-700 rounded-lg"
+          className="p-4 bg-[#1e293b] text-red-400 border border-red-500/20 rounded-lg"
         >
           Something went wrong. Please try again later.
         </motion.div>

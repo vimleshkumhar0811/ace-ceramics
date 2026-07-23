@@ -13,7 +13,7 @@ const Hero = () => {
           alt="Premium Tiles Background"
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-secondary/95 via-secondary/80 to-secondary/60" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#0f172a]/95 via-[#0f172a]/80 to-[#0f172a]/60" />
       </div>
 
       {/* Content */}
@@ -52,8 +52,12 @@ const Hero = () => {
                 <ArrowRight className="ml-2" size={20} />
               </Button>
             </Link>
-            <Link to="/contact">
-              <Button variant="outline" size="lg" className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-secondary">
+            <Link to="/contact-us">
+              <Button 
+                variant="outline" 
+                size="lg" 
+                className="w-full sm:w-auto border-white/30 text-white hover:bg-white/10"
+              >
                 Get a Quote
               </Button>
             </Link>
@@ -64,7 +68,7 @@ const Hero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4 }}
-            className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-white/20"
+            className="grid grid-cols-3 gap-8 mt-16 pt-8 border-t border-white/10"
           >
             <div>
               <p className="text-4xl font-bold text-white">15+</p>

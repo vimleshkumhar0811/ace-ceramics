@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import Layout from '../components/layout/Layout'
-import Section, { Container, SectionHeader } from '../components/common/Section'
+import Section, { Container } from '../components/common/Section'
 import { Calendar, User, Eye } from 'lucide-react'
 
 const Blogs = () => {
@@ -38,14 +38,19 @@ const Blogs = () => {
 
   return (
     <Layout seo={{ title: 'Blogs - Premium Tiles', description: 'Latest insights on tile trends and innovations' }}>
-      <section className="relative py-24 bg-secondary">
-        <Container className="text-center">
-          <h1 className="text-5xl font-bold text-white mb-4">Our Blogs</h1>
-          <p className="text-gray-300">Tile Trends and Innovations</p>
+      <section className="relative py-32 bg-[#0f172a] overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920" alt="Blogs" className="w-full h-full object-cover" />
+        </div>
+        <Container className="relative z-10 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">Our <span className="text-primary">Blogs</span></h1>
+            <p className="text-xl text-gray-300">Tile Trends and Innovations</p>
+          </motion.div>
         </Container>
       </section>
 
-      <Section>
+      <Section bgColor="main">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {blogs.map((blog, index) => (
@@ -53,29 +58,31 @@ const Blogs = () => {
                 key={blog.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl overflow-hidden card-shadow group"
+                whileHover={{ y: -8 }}
+                className="bg-[#1e293b] rounded-2xl overflow-hidden border border-white/5 card-shadow group"
               >
                 <div className="relative overflow-hidden aspect-[16/9]">
-                  <img src={blog.image} alt={blog.title} className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                  <img src={blog.image} alt={blog.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1e293b] to-transparent opacity-60" />
                 </div>
                 <div className="p-6">
-                  <h3 className="text-xl font-bold text-secondary mb-3 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-primary transition-colors">
                     <Link to={`/blog/${blog.id}`}>{blog.title}</Link>
                   </h3>
-                  <p className="text-gray-600 mb-4 line-clamp-2">{blog.excerpt}</p>
-                  <div className="flex items-center justify-between text-sm text-gray-500 pt-4 border-t">
+                  <p className="text-gray-400 mb-4 line-clamp-2 text-sm">{blog.excerpt}</p>
+                  <div className="flex items-center justify-between text-xs text-gray-500 pt-4 border-t border-white/5">
                     <div className="flex items-center gap-4">
                       <span className="flex items-center gap-1">
-                        <Calendar size={14} /> {blog.date}
+                        <Calendar size={14} className="text-gray-400" /> {blog.date}
                       </span>
                       <span className="flex items-center gap-1">
-                        <User size={14} /> {blog.author}
+                        <User size={14} className="text-gray-400" /> {blog.author}
                       </span>
                     </div>
                     <span className="flex items-center gap-1">
-                      <Eye size={14} /> {blog.views}
+                      <Eye size={14} className="text-gray-400" /> {blog.views}
                     </span>
                   </div>
                 </div>

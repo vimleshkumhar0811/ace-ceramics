@@ -6,40 +6,51 @@ import { Mail, Phone, User, Building, ArrowLeft } from 'lucide-react'
 import Section, { Container } from '../../components/common/Section'
 import Button from '../../components/common/Button'
 import { useAuth } from '../../hooks/useAuth'
+import { api } from '../../services/api'
 
 const Inquiries = () => {
   const navigate = useNavigate()
   const { isAuthenticated } = useAuth()
-  const [inquiries, setInquiries] = useState([
-    {
-      id: 1,
-      name: 'John Smith',
-      email: 'john@construction.com',
-      phone: '+1 (555) 123-4567',
-      company: 'Smith Construction',
-      product: 'Floor Tiles',
-      message: 'Interested in bulk order for residential project',
-      date: '2024-01-15',
-      status: 'new'
-    },
-    {
-      id: 2,
-      name: 'Sarah Johnson',
-      email: 'sarah@designstudio.com',
-      phone: '+1 (555) 987-6543',
-      company: 'Design Studio',
-      product: 'Wall Tiles',
-      message: 'Looking for modern wall tiles for commercial space',
-      date: '2024-01-14',
-      status: 'contacted'
-    }
-  ])
+  const [inquiries, setInquiries] = useState([])
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (!isAuthenticated) {
       navigate('/admin')
+      return
     }
+    
+    const fetchInquiries = async () => {
+      try {
+        const data = await api.getInquiries()
+        setInquiries(data)
+      } catch (err) {
+        console.error('Failed to fetch inquiries:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+    fetchInquiries()
   }, [isAuthenticated, navigate])
+
+  const handleStatusUpdate = async (id, newStatus) => {
+    try {
+      await api.updateInquiryStatus(id, newStatus)
+      setInquiries(prev => 
+        prev.map(inq => inq.id === id ? { ...inq, status: newStatus } : inq)
+      )
+    } catch (err) {
+      console.error('Failed to update inquiry status:', err)
+    }
+  }
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-[#0f172a] flex items-center justify-center">
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
+      </div>
+    )
+  }
 
   return (
     <>
@@ -48,71 +59,88 @@ const Inquiries = () => {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
 
-      <div className="min-h-screen bg-gray-50">
-        <header className="bg-white shadow-sm">
+      <div className="min-h-screen bg-[#0f172a]">
+        <header className="bg-[#1e293b] border-b border-white/10 sticky top-0 z-40">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div className="flex items-center space-x-4">
-              <button onClick={() => navigate('/admin/dashboard')} className="p-2 hover:bg-gray-100 rounded-lg">
+              <button onClick={() => navigate('/admin/dashboard')} className="p-2 hover:bg-white/10 rounded-lg text-gray-400 hover:text-white transition-colors">
                 <ArrowLeft size={20} />
               </button>
               <div>
-                <h1 className="text-2xl font-bold text-secondary">Customer Inquiries</h1>
-                <p className="text-gray-500 text-sm mt-1">Manage and respond to customer inquiries</p>
+                <h1 className="text-2xl font-bold text-white">Customer Inquiries</h1>
+                <p className="text-gray-400 text-sm mt-1">Manage and respond to customer inquiries</p>
               </div>
             </div>
           </div>
         </header>
 
-        <Section padding="py-8">
+        <Section padding="py-8" bgColor="main">
           <Container>
             <div className="space-y-4">
-              {inquiries.map((inquiry, index) => (
-                <motion.div
-                  key={inquiry.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  className="bg-white rounded-xl p-6 card-shadow"
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="text-lg font-bold text-secondary">{inquiry.name}</h3>
-                      <p className="text-sm text-gray-500">{inquiry.date}</p>
+              {inquiries.length === 0 ? (
+                <div className="text-center py-12 bg-[#1e293b] rounded-xl border border-white/5">
+                  <p className="text-gray-400">No inquiries found.</p>
+                </div>
+              ) : (
+                inquiries.map((inquiry, index) => (
+                  <motion.div
+                    key={inquiry.id}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.1 }}
+                    className="bg-[#1e293b] rounded-xl p-6 border border-white/5 card-shadow"
+                  >
+                    <div className="flex justify-between items-start mb-4">
+                      <div>
+                        <h3 className="text-lg font-bold text-white">{inquiry.name}</h3>
+                        <p className="text-sm text-gray-400">{new Date(inquiry.created_at).toLocaleDateString()}</p>
+                      </div>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wider ${
+                        inquiry.status === 'new' 
+                          ? 'bg-green-500/20 text-green-400 border border-green-500/30' 
+                          : 'bg-blue-500/20 text-blue-400 border border-blue-500/30'
+                      }`}>
+                        {inquiry.status}
+                      </span>
                     </div>
-                    <span className={`px-3 py-1 rounded-full text-sm font-medium ${
-                      inquiry.status === 'new' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'
-                    }`}>
-                      {inquiry.status.charAt(0).toUpperCase() + inquiry.status.slice(1)}
-                    </span>
-                  </div>
-                  
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-                    <div className="flex items-center text-gray-600">
-                      <Mail size={16} className="mr-2" />
-                      {inquiry.email}
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                      <div className="flex items-center text-gray-300">
+                        <Mail size={16} className="mr-2 text-primary" />
+                        {inquiry.email}
+                      </div>
+                      <div className="flex items-center text-gray-300">
+                        <Phone size={16} className="mr-2 text-primary" />
+                        {inquiry.phone || 'N/A'}
+                      </div>
+                      <div className="flex items-center text-gray-300">
+                        <Building size={16} className="mr-2 text-primary" />
+                        {inquiry.company || 'N/A'}
+                      </div>
+                      <div className="flex items-center text-gray-300">
+                        <User size={16} className="mr-2 text-primary" />
+                        Interested in: {inquiry.product_interest || 'General'}
+                      </div>
                     </div>
-                    <div className="flex items-center text-gray-600">
-                      <Phone size={16} className="mr-2" />
-                      {inquiry.phone}
+                    
+                    <p className="text-gray-300 mb-6 p-4 bg-[#0f172a] rounded-lg border border-white/5">{inquiry.message}</p>
+                    
+                    <div className="flex space-x-3">
+                      <Button size="sm">Reply via Email</Button>
+                      {inquiry.status === 'new' && (
+                        <Button 
+                          variant="outline" 
+                          size="sm" 
+                          className="border-white/10 hover:bg-white/10"
+                          onClick={() => handleStatusUpdate(inquiry.id, 'contacted')}
+                        >
+                          Mark as Contacted
+                        </Button>
+                      )}
                     </div>
-                    <div className="flex items-center text-gray-600">
-                      <Building size={16} className="mr-2" />
-                      {inquiry.company}
-                    </div>
-                    <div className="flex items-center text-gray-600">
-                      <User size={16} className="mr-2" />
-                      Interested in: {inquiry.product}
-                    </div>
-                  </div>
-                  
-                  <p className="text-gray-600 mb-4 p-4 bg-gray-50 rounded-lg">{inquiry.message}</p>
-                  
-                  <div className="flex space-x-3">
-                    <Button size="sm">Reply</Button>
-                    <Button variant="outline" size="sm">Mark as Contacted</Button>
-                  </div>
-                </motion.div>
-              ))}
+                  </motion.div>
+                ))
+              )}
             </div>
           </Container>
         </Section>

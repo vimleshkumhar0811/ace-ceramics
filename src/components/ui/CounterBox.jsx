@@ -9,8 +9,8 @@ const CounterBox = ({ count, title, description }) => {
       className="text-center"
     >
       <div className="text-5xl font-bold text-primary mb-2">{count}</div>
-      <h3 className="text-xl font-bold text-secondary mb-2">{title}</h3>
-      <p className="text-gray-600">{description}</p>
+      <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+      <p className="text-gray-400">{description}</p>
     </motion.div>
   )
 }

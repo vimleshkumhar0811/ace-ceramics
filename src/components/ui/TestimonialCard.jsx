@@ -6,24 +6,27 @@ const TestimonialCard = ({ testimonial }) => {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      className="bg-white rounded-2xl p-8 shadow-lg"
+      viewport={{ once: true, margin: "-50px" }}
+      whileHover={{ y: -5 }}
+      className="bg-[#1e293b] rounded-2xl p-8 card-shadow border border-white/5 relative overflow-hidden"
     >
-      <div className="flex items-center mb-4">
+      {/* Decorative Quote Icon */}
+      <Quote className="text-primary/10 absolute -top-4 -right-4 text-8xl pointer-events-none" />
+      
+      <div className="flex items-center mb-6 relative z-10">
         {Array(5).fill().map((_, i) => (
-          <Star key={i} className="text-yellow-400" size={20} fill="currentColor" />
+          <Star key={i} className="text-yellow-400 mr-1" size={18} fill="currentColor" />
         ))}
       </div>
       
-      <div className="relative">
-        <Quote className="text-primary/20 absolute -top-10 -right-10 text-7xl" />
-        <p className="text-gray-600 text-lg italic mb-6">
+      <div className="relative z-10 mb-8">
+        <p className="text-gray-300 text-lg italic leading-relaxed">
           "{testimonial.text}"
         </p>
       </div>
       
-      <div className="flex items-center">
-        <div className="w-16 h-16 rounded-full overflow-hidden mr-4">
+      <div className="flex items-center relative z-10">
+        <div className="w-14 h-14 rounded-full overflow-hidden mr-4 border-2 border-primary/30">
           <img 
             src={testimonial.image} 
             alt={testimonial.name} 
@@ -31,8 +34,8 @@ const TestimonialCard = ({ testimonial }) => {
           />
         </div>
         <div>
-          <h4 className="text-xl font-bold text-secondary">{testimonial.name}</h4>
-          <p className="text-gray-500">{testimonial.location}</p>
+          <h4 className="text-lg font-bold text-white">{testimonial.name}</h4>
+          <p className="text-primary text-sm font-medium">{testimonial.location}</p>
         </div>
       </div>
     </motion.div>

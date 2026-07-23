@@ -2,7 +2,7 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import Layout from '../../components/layout/Layout'
 import Section, { Container, SectionHeader } from '../../components/common/Section'
-import { FileText, Database, Ruler, Droplet } from 'lucide-react'
+import { FileText, Database, Ruler, Droplet, ShieldCheck } from 'lucide-react'
 
 const TechnicalSpecs = () => {
   const specs = [
@@ -54,7 +54,7 @@ const TechnicalSpecs = () => {
 
   return (
     <Layout seo={{ title: 'Technical Specifications - Premium Tiles', description: 'Detailed technical specifications of our tiles' }}>
-      <section className="relative py-32 bg-secondary overflow-hidden">
+      <section className="relative py-32 bg-[#0f172a] overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1920" alt="Technical" className="w-full h-full object-cover" />
         </div>
@@ -70,7 +70,7 @@ const TechnicalSpecs = () => {
         </Container>
       </section>
 
-      <Section>
+      <Section bgColor="main">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {specs.map((spec, index) => (
@@ -78,21 +78,22 @@ const TechnicalSpecs = () => {
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white p-6 rounded-2xl card-shadow"
+                whileHover={{ y: -5 }}
+                className="bg-[#1e293b] p-6 rounded-2xl border border-white/5 card-shadow"
               >
-                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-4">
+                <div className="w-16 h-16 bg-primary/20 border border-primary/30 rounded-xl flex items-center justify-center mb-4">
                   <spec.icon className="text-primary" size={32} />
                 </div>
-                <h3 className="text-xl font-bold text-secondary mb-4">{spec.title}</h3>
+                <h3 className="text-xl font-bold text-white mb-4">{spec.title}</h3>
                 <ul className="space-y-3">
                   {spec.items.map((item, i) => (
-                    <li key={i} className="flex items-start">
-                      <svg className="w-5 h-5 text-primary mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                    <li key={i} className="flex items-start text-gray-300 text-sm">
+                      <svg className="w-5 h-5 text-primary mt-0.5 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
-                      <span className="text-gray-600">{item}</span>
+                      {item}
                     </li>
                   ))}
                 </ul>
@@ -102,82 +103,46 @@ const TechnicalSpecs = () => {
         </Container>
       </Section>
 
-      <Section bgColor="gray">
+      <Section bgColor="card">
         <Container>
-          <SectionHeader title="Tile Performance Testing" subtitle="Our quality control process" />
-          <div className="bg-white rounded-2xl p-8">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <SectionHeader title="Tile Performance Testing" subtitle="Our rigorous quality control process" />
+          <div className="bg-[#1e293b] rounded-2xl p-8 border border-white/5 card-shadow">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
               <div>
-                <h3 className="text-2xl font-bold text-secondary mb-4">Quality Control Process</h3>
-                <p className="text-gray-600 mb-4">
-                  We follow a rigorous quality control process at every stage of production to ensure our tiles meet the highest standards.
+                <h3 className="text-2xl font-bold text-white mb-6">Quality Control Process</h3>
+                <p className="text-gray-400 mb-6">
+                  We follow a rigorous quality control process at every stage of production to ensure our tiles meet the highest international standards.
                 </p>
-                <ul className="space-y-3">
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-primary mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-600">Raw material inspection</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-primary mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-600">Production process monitoring</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-primary mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-600">Final product testing</span>
-                  </li>
-                  <li className="flex items-start">
-                    <svg className="w-5 h-5 text-primary mt-1 mr-2 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
-                    <span className="text-gray-600">Third-party certification</span>
-                  </li>
+                <ul className="space-y-4">
+                  {['Raw material inspection', 'Production process monitoring', 'Final product testing', 'Third-party certification'].map((item, i) => (
+                    <li key={i} className="flex items-start text-gray-300">
+                      <ShieldCheck className="w-5 h-5 text-primary mt-1 mr-3 flex-shrink-0" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
                 </ul>
               </div>
               <div>
-                <h3 className="text-2xl font-bold text-secondary mb-4">Testing Standards</h3>
-                <p className="text-gray-600 mb-4">
+                <h3 className="text-2xl font-bold text-white mb-6">Testing Standards</h3>
+                <p className="text-gray-400 mb-6">
                   Our tiles are tested according to international standards to ensure they meet performance requirements.
                 </p>
-                <div className="bg-gray-50 rounded-xl p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
-                      <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                      </svg>
+                <div className="bg-[#0f172a] rounded-xl p-6 border border-white/5 space-y-4">
+                  {[
+                    { std: 'EN 14411:2016', desc: 'Ceramic tiles - Definitions, classification, characteristics and marking' },
+                    { std: 'ISO 10545-3:2018', desc: 'Determination of water absorption, apparent porosity, apparent relative density' },
+                    { std: 'ISO 10545-4:2018', desc: 'Determination of modulus of rupture and breaking strength' }
+                  ].map((item, i) => (
+                    <div key={i} className="flex items-start">
+                      <div className="w-10 h-10 bg-primary/20 rounded-lg flex items-center justify-center mr-4 flex-shrink-0 border border-primary/30">
+                        <FileText className="w-5 h-5 text-primary" />
+                      </div>
+                      <div>
+                        <h4 className="font-bold text-white text-sm">{item.std}</h4>
+                        <p className="text-gray-400 text-xs mt-1">{item.desc}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-secondary">EN 14411:2016</h4>
-                      <p className="text-gray-600">Ceramic tiles - Definitions, classification, characteristics and marking</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center mb-4">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
-                      <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-secondary">ISO 10545-3:2018</h4>
-                      <p className="text-gray-600">Determination of water absorption, apparent porosity, apparent relative density and bulk density</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center">
-                    <div className="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center mr-4">
-                      <svg className="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                      </svg>
-                    </div>
-                    <div>
-                      <h4 className="font-bold text-secondary">ISO 10545-4:2018</h4>
-                      <p className="text-gray-600">Determination of modulus of rupture and breaking strength</p>
-                    </div>
-                  </div>
+                  ))}
                 </div>
               </div>
             </div>

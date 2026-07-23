@@ -1,46 +1,51 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 
 const SizeCategory = ({ sizes }) => {
   return (
-    <section className="py-16 bg-white">
+    <section className="py-20 bg-gradient-to-b from-[#0f172a] to-[#1e293b]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center mb-12"
+        >
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">
             By Size
           </p>
-          <h2 className="text-4xl font-bold text-secondary">
+          <h2 className="text-4xl md:text-5xl font-bold text-white">
             Multiple Tile Sizes
           </h2>
-        </div>
+        </motion.div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
           {sizes.map((size, index) => (
             <motion.div
-              key={index}
+              key={size.id || index}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1 }}
-              className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer"
+              whileHover={{ scale: 1.05 }}
+              className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer border border-white/5 card-shadow"
             >
               <img
                 src={size.image}
                 alt={size.name}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
+                className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
               <div className="absolute inset-0 flex items-end p-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-white mb-2">{size.name}</h3>
+                  <h3 className="text-xl font-bold text-white mb-2">{size.name}</h3>
                   <Link
                     to={`/collection/size/${size.slug}`}
                     className="inline-flex items-center text-primary-light font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                   >
                     View Collection
-                    <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                    </svg>
+                    <ArrowRight className="w-5 h-5 ml-2" />
                   </Link>
                 </div>
               </div>

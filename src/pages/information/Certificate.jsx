@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import Layout from '../../components/layout/Layout'
 import Section, { Container, SectionHeader } from '../../components/common/Section'
+import { Award } from 'lucide-react'
 
 const Certificate = () => {
   const certificates = [
@@ -33,7 +34,7 @@ const Certificate = () => {
 
   return (
     <Layout seo={{ title: 'Certificates - Premium Tiles', description: 'Our quality certifications and standards' }}>
-      <section className="relative py-32 bg-secondary overflow-hidden">
+      <section className="relative py-32 bg-[#0f172a] overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img src="https://images.unsplash.com/photo-1600607687644-c7171b42498b?w=1920" alt="Certificates" className="w-full h-full object-cover" />
         </div>
@@ -49,24 +50,30 @@ const Certificate = () => {
         </Container>
       </section>
 
-      <Section>
+      <Section bgColor="main">
         <Container>
+          <SectionHeader title="Our Certifications" subtitle="Internationally recognized standards of excellence" />
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
             {certificates.map((cert, index) => (
               <motion.div
                 key={cert.id}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: index * 0.1 }}
-                className="bg-white rounded-2xl overflow-hidden card-shadow"
+                whileHover={{ y: -8 }}
+                className="bg-[#1e293b] rounded-2xl overflow-hidden border border-white/5 card-shadow group"
               >
-                <div className="aspect-[4/3] overflow-hidden">
-                  <img src={cert.image} alt={cert.title} className="w-full h-full object-cover" />
+                <div className="aspect-[4/3] overflow-hidden relative">
+                  <img src={cert.image} alt={cert.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1e293b] to-transparent" />
+                  <div className="absolute bottom-4 left-4">
+                    <Award className="text-primary mb-2" size={32} />
+                  </div>
                 </div>
-                <div className="p-6">
-                  <h3 className="text-2xl font-bold text-secondary mb-2">{cert.title}</h3>
-                  <p className="text-gray-600">{cert.description}</p>
+                <div className="p-6 -mt-8 relative z-10">
+                  <h3 className="text-xl font-bold text-white mb-2">{cert.title}</h3>
+                  <p className="text-gray-400 text-sm">{cert.description}</p>
                 </div>
               </motion.div>
             ))}

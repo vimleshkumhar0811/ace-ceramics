@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { useParams, Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Helmet } from 'react-helmet-async'
 import Layout from '../../components/layout/Layout'
@@ -21,7 +21,6 @@ const BySize = () => {
 
   const currentSize = sizes[size] || { name: 'Tile Size', products: 0 }
 
-  // Mock products for demo
   const products = Array.from({ length: 6 }, (_, i) => ({
     id: i + 1,
     name: `Design ${i + 1}`,
@@ -31,30 +30,49 @@ const BySize = () => {
 
   return (
     <Layout seo={{ title: `${currentSize.name} - Premium Tiles`, description: `Explore our ${currentSize.name} tile collection` }}>
-      <section className="relative py-24 bg-secondary">
-        <Container className="text-center">
-          <h1 className="text-5xl font-bold text-white mb-4">{currentSize.name}</h1>
-          <p className="text-gray-300">{currentSize.products} Designs Available</p>
+      <section className="relative py-32 bg-[#0f172a] overflow-hidden">
+        <div className="absolute inset-0 opacity-20">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920" alt="Background" className="w-full h-full object-cover" />
+        </div>
+        <Container className="relative z-10 text-center">
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
+            <h1 className="text-5xl md:text-6xl font-bold text-white mb-4">{currentSize.name}</h1>
+            <p className="text-xl text-gray-300">{currentSize.products} Designs Available</p>
+          </motion.div>
         </Container>
       </section>
 
-      <Section>
+      <Section bgColor="main">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {products.map((product, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                className="bg-white rounded-xl overflow-hidden card-shadow"
+                viewport={{ once: true, margin: "-50px" }}
+                transition={{ delay: index * 0.1 }}
+                whileHover={{ y: -8 }}
+                className="group bg-[#1e293b] rounded-2xl overflow-hidden border border-white/5 card-shadow"
               >
-                <div className="aspect-square overflow-hidden">
-                  <img src={product.image} alt={product.name} className="w-full h-full object-cover hover:scale-110 transition-transform duration-500" />
+                <div className="aspect-square overflow-hidden relative">
+                  <img src={product.image} alt={product.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                  <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileHover={{ opacity: 1, y: 0 }}
+                    className="absolute bottom-4 left-4 right-4"
+                  >
+                    <Link to={`/products/${product.id}`} className="block w-full bg-primary text-white py-3 px-4 rounded-xl font-semibold text-center hover:bg-primary-dark transition-colors shadow-lg">
+                      View Details
+                    </Link>
+                  </motion.div>
                 </div>
-                <div className="p-4">
-                  <h3 className="font-bold text-secondary">{product.name}</h3>
-                  <p className="text-sm text-gray-500">{product.size}</p>
+                <div className="p-6">
+                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-primary transition-colors">{product.name}</h3>
+                  <span className="inline-block px-3 py-1 bg-[#334155] text-gray-300 rounded-lg text-xs font-medium border border-white/5">
+                    {product.size}
+                  </span>
                 </div>
               </motion.div>
             ))}
