@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async'
+import { motion } from 'framer-motion'
 import Header from './Header'
 import Footer from './Footer'
 
@@ -28,13 +29,24 @@ const Layout = ({ children, seo = {} }) => {
         <meta name="twitter:image" content={pageSEO.ogImage} />
       </Helmet>
       
-      <div className="min-h-screen flex flex-col">
+      <motion.div 
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        transition={{ duration: 0.5 }}
+        className="min-h-screen flex flex-col bg-[#0f172a]"
+      >
         <Header />
-        <main className="flex-grow pt-20">
+        <motion.main 
+          className="flex-grow pt-20"
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.2 }}
+        >
           {children}
-        </main>
+        </motion.main>
         <Footer />
-      </div>
+      </motion.div>
     </>
   )
 }

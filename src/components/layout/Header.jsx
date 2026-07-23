@@ -7,7 +7,7 @@ import { companyInfo } from '../../data/mockData'
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState(null) // Track which dropdown is open
+  const [activeDropdown, setActiveDropdown] = useState(null)
   const location = useLocation()
 
   useEffect(() => {
@@ -35,9 +35,9 @@ const Header = () => {
       name: 'Collection', 
       path: '/products',
       dropdown: [
-        { name: 'By Size', path: '/products?filter=size' }, // Fixed link
-        { name: 'By Surface', path: '/products?filter=surface' }, // Fixed link
-        { name: 'By Space', path: '/products?filter=space' } // Fixed link
+        { name: 'By Size', path: '/products?filter=size' },
+        { name: 'By Surface', path: '/products?filter=surface' },
+        { name: 'By Space', path: '/products?filter=space' }
       ]
     },
     { name: 'Global', path: '/across-the-globe' },
@@ -49,25 +49,29 @@ const Header = () => {
     <motion.header
       initial={{ y: -100 }}
       animate={{ y: 0 }}
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? 'bg-white shadow-lg' : 'bg-white/95 backdrop-blur-sm'
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? 'bg-[#0f172a]/95 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.3)] border-b border-white/5' 
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-20">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="w-10 h-10 bg-primary rounded-lg flex items-center justify-center">
-              <span className="text-white font-bold text-xl">P</span>
-            </div>
-            <div>
-              <h1 className="text-xl font-bold text-secondary">{companyInfo.name}</h1>
-              <p className="text-xs text-gray-500">{companyInfo.tagline}</p>
-            </div>
-          </Link>
+          <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+            <Link to="/" className="flex items-center space-x-3 group">
+              <div className="w-10 h-10 bg-gradient-to-br from-primary to-primary-dark rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-primary/40 transition-all duration-300">
+                <span className="text-white font-bold text-xl">P</span>
+              </div>
+              <div>
+                <h1 className="text-xl font-bold text-white tracking-tight">{companyInfo.name}</h1>
+                <p className="text-xs text-gray-400">{companyInfo.tagline}</p>
+              </div>
+            </Link>
+          </motion.div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-1">
             {navLinks.map((link) => (
               <div 
                 key={link.path} 
@@ -77,55 +81,72 @@ const Header = () => {
               >
                 <Link
                   to={link.path}
-                  className={`flex items-center text-sm font-medium transition-colors hover:text-primary py-6 ${
-                    location.pathname === link.path ? 'text-primary' : 'text-secondary'
+                  className={`flex items-center px-4 py-2 text-sm font-medium rounded-lg transition-all duration-300 ${
+                    location.pathname === link.path 
+                      ? 'text-primary bg-primary/10' 
+                      : 'text-gray-300 hover:text-white hover:bg-white/5'
                   }`}
                 >
                   {link.name}
-                  {link.dropdown && <ChevronDown size={16} className="ml-1" />}
+                  {link.dropdown && (
+                    <motion.div
+                      animate={{ rotate: activeDropdown === link.name ? 180 : 0 }}
+                      transition={{ duration: 0.2 }}
+                    >
+                      <ChevronDown size={16} className="ml-1" />
+                    </motion.div>
+                  )}
                 </Link>
                 
-                {/* Dropdown Menu - Only shows when activeDropdown matches */}
-                {link.dropdown && (
-                  <AnimatePresence>
-                    {activeDropdown === link.name && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute top-full left-0 mt-0 bg-white shadow-xl rounded-b-lg overflow-hidden min-w-[200px] border-t-2 border-primary"
-                      >
-                        {link.dropdown.map((item, index) => (
+                {/* Dropdown Menu */}
+                <AnimatePresence>
+                  {link.dropdown && activeDropdown === link.name && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 10, scale: 0.95 }}
+                      transition={{ duration: 0.2 }}
+                      className="absolute top-full left-0 mt-2 w-56 bg-[#1e293b] border border-white/10 rounded-xl shadow-[0_10px_40px_rgba(0,0,0,0.5)] overflow-hidden z-50"
+                    >
+                      {link.dropdown.map((item, index) => (
+                        <motion.div
+                          key={index}
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: index * 0.05 }}
+                        >
                           <Link
-                            key={index}
                             to={item.path}
-                            className="block px-6 py-3 text-gray-700 hover:bg-gray-50 hover:text-primary transition-colors border-b border-gray-100 last:border-none"
+                            className="block px-5 py-3 text-sm text-gray-300 hover:text-white hover:bg-white/5 hover:pl-6 transition-all duration-300 border-b border-white/5 last:border-none"
                           >
                             {item.name}
                           </Link>
-                        ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-                )}
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             ))}
-            <Link
-              to="/contact-us"
-              className="bg-primary text-white px-6 py-2.5 rounded-lg font-medium hover:bg-primary-dark transition-colors"
-            >
-              Get Quote
-            </Link>
+            
+            <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}>
+              <Link
+                to="/contact-us"
+                className="ml-4 inline-flex items-center px-6 py-2.5 bg-gradient-to-r from-primary to-primary-dark text-white rounded-lg font-medium shadow-[0_4px_14px_rgba(6,182,212,0.4)] hover:shadow-[0_6px_20px_rgba(6,182,212,0.6)] transition-all duration-300"
+              >
+                Get Quote
+              </Link>
+            </motion.div>
           </nav>
 
           {/* Mobile Menu Button */}
-          <button
+          <motion.button
+            whileTap={{ scale: 0.9 }}
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-secondary hover:bg-gray-100"
+            className="md:hidden p-2 rounded-lg text-gray-300 hover:bg-white/10 hover:text-white transition-colors"
           >
             {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          </motion.button>
         </div>
       </div>
 
@@ -136,42 +157,61 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden bg-white border-t"
+            transition={{ duration: 0.3 }}
+            className="md:hidden bg-[#1e293b] border-t border-white/10 overflow-hidden"
           >
-            <div className="px-4 py-4 space-y-3">
-              {navLinks.map((link) => (
-                <div key={link.path}>
+            <div className="px-4 py-6 space-y-3">
+              {navLinks.map((link, index) => (
+                <motion.div
+                  key={link.path}
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: index * 0.05 }}
+                >
                   <Link
                     to={link.path}
-                    className={`block px-4 py-3 rounded-lg font-medium ${
+                    onClick={() => !link.dropdown && setIsMobileMenuOpen(false)}
+                    className={`block px-4 py-3 rounded-xl font-medium transition-all duration-300 ${
                       location.pathname === link.path
-                        ? 'bg-primary/10 text-primary'
-                        : 'text-secondary hover:bg-gray-50'
+                        ? 'bg-primary/20 text-primary border border-primary/30'
+                        : 'text-gray-300 hover:bg-white/5 hover:text-white'
                     }`}
                   >
                     {link.name}
                   </Link>
                   {link.dropdown && (
-                    <div className="ml-4 border-l-2 border-gray-200 pl-4 mt-2 space-y-2">
-                      {link.dropdown.map((item, index) => (
+                    <motion.div 
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      className="ml-4 mt-2 space-y-2 border-l-2 border-white/10 pl-4"
+                    >
+                      {link.dropdown.map((item, idx) => (
                         <Link
-                          key={index}
+                          key={idx}
                           to={item.path}
-                          className="block px-4 py-2 text-sm text-gray-600 hover:text-primary"
+                          onClick={() => setIsMobileMenuOpen(false)}
+                          className="block px-4 py-2 text-sm text-gray-400 hover:text-primary transition-colors"
                         >
                           {item.name}
                         </Link>
                       ))}
-                    </div>
+                    </motion.div>
                   )}
-                </div>
+                </motion.div>
               ))}
-              <Link
-                to="/contact-us"
-                className="block w-full bg-primary text-white px-6 py-3 rounded-lg font-medium text-center mt-4"
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: navLinks.length * 0.05 + 0.2 }}
               >
-                Get Quote
-              </Link>
+                <Link
+                  to="/contact-us"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block w-full mt-4 bg-gradient-to-r from-primary to-primary-dark text-white px-6 py-3.5 rounded-xl font-medium text-center shadow-lg"
+                >
+                  Get Quote
+                </Link>
+              </motion.div>
             </div>
           </motion.div>
         )}
