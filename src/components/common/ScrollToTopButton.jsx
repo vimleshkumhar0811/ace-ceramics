@@ -32,10 +32,10 @@ const ScrollToTopButton = () => {
           initial={{ opacity: 0, scale: 0.8, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.8, y: 20 }}
-          whileHover={{ scale: 1.1, backgroundColor: '#0891b2' }}
+          whileHover={{ scale: 1.1 }}
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-50 p-3.5 bg-primary/90 backdrop-blur-md text-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.5)] border border-white/10 hover:shadow-[0_8px_30px_rgba(6,182,212,0.4)] transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary/30"
+          className="fixed bottom-8 right-8 z-50 p-3.5 bg-primary backdrop-blur-md text-white rounded-full shadow-primary/30 border border-primary/20 hover:bg-primary-dark hover:shadow-primary/50 transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-primary/30"
           aria-label="Scroll to top"
         >
           <ArrowUp size={24} strokeWidth={2.5} />

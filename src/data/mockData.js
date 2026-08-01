@@ -1,5 +1,5 @@
 export const companyInfo = {
-  name: 'Premium Tiles Co.',
+  name: 'Ace Ceramic',
   tagline: 'Crafting Excellence in Every Tile',
   email: 'info@premiumtiles.com',
   phone: '+1 (555) 123-4567',

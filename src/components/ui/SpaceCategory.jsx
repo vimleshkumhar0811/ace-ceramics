@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react'
 
 const SpaceCategory = ({ spaces }) => {
   return (
-    <section className="py-20 bg-[#0f172a]">
+    <section className="py-20 bg-main">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
@@ -15,7 +15,7 @@ const SpaceCategory = ({ spaces }) => {
           <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">
             By Space
           </p>
-          <h2 className="text-4xl md:text-5xl font-bold text-white">
+          <h2 className="text-4xl md:text-5xl font-bold text-main">
             Perfect for Every Space
           </h2>
         </motion.div>
@@ -29,20 +29,20 @@ const SpaceCategory = ({ spaces }) => {
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: index * 0.1 }}
               whileHover={{ scale: 1.05 }}
-              className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer border border-white/5 card-shadow"
+              className="group relative overflow-hidden rounded-2xl aspect-[4/3] cursor-pointer border border-primary/10 card-shadow"
             >
               <img
                 src={space.image}
                 alt={space.name}
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/50 to-transparent" />
               <div className="absolute inset-0 flex items-end p-6">
                 <div>
                   <h3 className="text-xl font-bold text-white mb-2">{space.name}</h3>
                   <Link
                     to={`/collection/space/${space.slug}`}
-                    className="inline-flex items-center text-primary-light font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
+                    className="inline-flex items-center text-white/90 font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
                   >
                     View Collection
                     <ArrowRight className="w-5 h-5 ml-2" />

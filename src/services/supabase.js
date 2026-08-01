@@ -13,5 +13,6 @@ export const TABLES = {
   PRODUCTS: 'products',
   CATEGORIES: 'categories',
   INQUIRIES: 'inquiries',
-  ADMIN_USERS: 'admin_users'
+  ADMIN_USERS: 'admin_users',
+  COMPANY_STATS: 'company_stats' 
 }

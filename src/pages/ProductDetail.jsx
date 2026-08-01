@@ -28,7 +28,7 @@ const ProductDetail = () => {
   if (loading) {
     return (
       <Layout>
-        <div className="min-h-screen flex items-center justify-center bg-[#0f172a]">
+        <div className="min-h-screen flex items-center justify-center bg-main">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary" />
         </div>
       </Layout>
@@ -39,7 +39,7 @@ const ProductDetail = () => {
     return (
       <Layout>
         <Container className="py-20 text-center">
-          <h2 className="text-3xl font-bold text-white mb-4">Product Not Found</h2>
+          <h2 className="text-3xl font-bold text-main mb-4">Product Not Found</h2>
           <Link to="/products"><Button>Back to Products</Button></Link>
         </Container>
       </Layout>
@@ -48,9 +48,9 @@ const ProductDetail = () => {
 
   return (
     <Layout seo={{ title: `${product.name} - Premium Tiles`, description: product.description, ogImage: product.image }}>
-      <div className="bg-[#1e293b] border-b border-white/5 py-4">
+      <div className="bg-card border-b border-primary/10 py-4">
         <Container>
-          <Link to="/products" className="inline-flex items-center text-primary hover:text-primary-light transition-colors">
+          <Link to="/products" className="inline-flex items-center text-primary hover:text-primary-dark transition-colors">
             <ArrowLeft size={16} className="mr-2" /> Back to Products
           </Link>
         </Container>
@@ -60,40 +60,21 @@ const ProductDetail = () => {
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <motion.div initial={{ opacity: 0, x: -30 }} animate={{ opacity: 1, x: 0 }} className="relative">
-              <img src={product.image} alt={product.name} className="w-full rounded-2xl shadow-2xl border border-white/10" />
+              <img src={product.image} alt={product.name} className="w-full rounded-2xl shadow-xl border border-primary/10" />
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }}>
-              <span className="inline-block px-4 py-2 bg-primary/20 text-primary-light border border-primary/30 rounded-full text-sm font-semibold mb-4">
+              <span className="inline-block px-4 py-2 bg-primary/10 text-primary border border-primary/20 rounded-full text-sm font-semibold mb-4">
                 {product.category}
               </span>
-              <h1 className="text-4xl font-bold text-white mb-4">{product.name}</h1>
-              <p className="text-gray-300 text-lg mb-8 leading-relaxed">{product.description}</p>
+              <h1 className="text-4xl font-bold text-main mb-4">{product.name}</h1>
+              <p className="text-primary/70 text-lg mb-8 leading-relaxed">{product.description}</p>
 
               <div className="mb-8">
-                <h3 className="text-lg font-semibold text-white mb-4">Available Sizes</h3>
-                <div className="flex flex-wrap gap-3">
-                  {product.sizes.map((size) => (
-                    <button
-                      key={size}
-                      onClick={() => setSelectedSize(size)}
-                      className={`px-6 py-3 rounded-xl font-medium transition-all border ${
-                        selectedSize === size
-                          ? 'bg-primary text-white border-primary shadow-[0_0_15px_rgba(6,182,212,0.3)]'
-                          : 'bg-[#1e293b] text-gray-300 border-white/10 hover:border-primary/50 hover:text-white'
-                      }`}
-                    >
-                      {size}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mb-8">
-                <h3 className="text-lg font-semibold text-white mb-4">Key Features</h3>
+                <h3 className="text-lg font-semibold text-main mb-4">Key Features</h3>
                 <ul className="space-y-3">
                   {product.features.map((feature, index) => (
-                    <li key={index} className="flex items-center text-gray-300">
+                    <li key={index} className="flex items-center text-primary/80">
                       <Check className="text-primary mr-3 flex-shrink-0" size={20} />
                       {feature}
                     </li>
@@ -105,9 +86,9 @@ const ProductDetail = () => {
                 <Link to="/contact-us" className="flex-1">
                   <Button size="lg" className="w-full">Request Quote</Button>
                 </Link>
-                <Button variant="outline" size="lg" className="flex items-center justify-center border-white/10 hover:bg-white/5 text-gray-300">
+                {/* <Button variant="outline" size="lg" className="flex items-center justify-center border-primary/20 hover:bg-primary/5 text-primary">
                   <Share2 size={20} className="mr-2" /> Share
-                </Button>
+                </Button> */}
               </div>
             </motion.div>
           </div>
@@ -116,8 +97,8 @@ const ProductDetail = () => {
 
       <Section bgColor="card">
         <Container>
-          <h2 className="text-3xl font-bold text-white mb-8">Technical Specifications</h2>
-          <div className="bg-[#0f172a] rounded-2xl p-8 border border-white/5 card-shadow">
+          <h2 className="text-3xl font-bold text-main mb-8">Technical Specifications</h2>
+          <div className="bg-main rounded-2xl p-8 border border-primary/10 card-shadow">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {[
                 { label: 'Material', value: 'Premium Ceramic/Porcelain' },
@@ -127,9 +108,9 @@ const ProductDetail = () => {
                 { label: 'Surface Quality', value: 'First Grade' },
                 { label: 'Application', value: 'Floor/Wall' }
               ].map((spec, i) => (
-                <div key={i} className="border-b border-white/5 pb-4">
-                  <p className="text-gray-500 text-sm mb-1">{spec.label}</p>
-                  <p className="font-semibold text-white">{spec.value}</p>
+                <div key={i} className="border-b border-primary/10 pb-4">
+                  <p className="text-primary/60 text-sm mb-1">{spec.label}</p>
+                  <p className="font-semibold text-main">{spec.value}</p>
                 </div>
               ))}
             </div>

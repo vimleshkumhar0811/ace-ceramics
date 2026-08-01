@@ -4,15 +4,15 @@ const Section = ({
   children, 
   className = '', 
   id = '',
-  bgColor = 'main', // Default changed to 'main' for dark theme
+  bgColor = 'main',
   padding = 'py-20'
 }) => {
   const bgColors = {
-    main: 'bg-[#0f172a]',             // Slate 900 (Main Background)
-    card: 'bg-[#1e293b]',             // Slate 800 (Card/Surface Background)
+    main: 'bg-main',
+    card: 'bg-card', // Note: bg-card is also white, but can be styled with .card-shadow class if needed
     primary: 'bg-primary',
-    secondary: 'bg-secondary text-white',
-    gradient: 'bg-gradient-to-b from-[#0f172a] to-[#1e293b]'
+    secondary: 'bg-main border-t border-primary/10',
+    gradient: 'bg-gradient-to-b from-main to-card'
   }
 
   return (
@@ -43,11 +43,11 @@ export const SectionHeader = ({ title, subtitle, align = 'center', light = false
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`flex flex-col ${alignClasses[align]} mb-12`}
     >
-      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-white`}>
+      <h2 className={`text-3xl md:text-4xl lg:text-5xl font-bold mb-4 text-main`}>
         {title}
       </h2>
       {subtitle && (
-        <p className={`text-lg ${light ? 'text-gray-300' : 'text-gray-400'} max-w-2xl ${align === 'center' ? 'mx-auto' : ''}`}>
+        <p className={`text-lg text-main/70 max-w-2xl ${align === 'center' ? 'mx-auto' : ''}`}>
           {subtitle}
         </p>
       )}
@@ -56,7 +56,7 @@ export const SectionHeader = ({ title, subtitle, align = 'center', light = false
         whileInView={{ width: 80 }}
         viewport={{ once: true }}
         transition={{ delay: 0.3, duration: 0.8 }}
-        className={`h-1.5 bg-gradient-to-r from-primary to-primary-light rounded-full mt-4 ${align === 'left' ? 'mr-auto' : align === 'right' ? 'ml-auto' : 'mx-auto'}`} 
+        className={`h-1.5 bg-primary rounded-full mt-4 ${align === 'left' ? 'mr-auto' : align === 'right' ? 'ml-auto' : 'mx-auto'}`} 
       />
     </motion.div>
   )

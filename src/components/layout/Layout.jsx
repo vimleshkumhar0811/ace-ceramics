@@ -5,7 +5,7 @@ import Footer from './Footer'
 
 const Layout = ({ children, seo = {} }) => {
   const defaultSEO = {
-    title: 'Premium Tiles - Ceramic Tiles Manufacturer & Exporter',
+    title: 'Ace Ceramic - Premium Ceramic Tiles Manufacturer & Exporter',
     description: 'Leading manufacturer and exporter of premium ceramic, porcelain, and floor tiles. High quality tiles for residential and commercial projects worldwide.',
     keywords: 'ceramic tiles, porcelain tiles, floor tiles, wall tiles, tile manufacturer, tile exporter',
     ogImage: '/og-image.jpg'
@@ -34,7 +34,7 @@ const Layout = ({ children, seo = {} }) => {
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         transition={{ duration: 0.5 }}
-        className="min-h-screen flex flex-col bg-[#0f172a]"
+        className="min-h-screen flex flex-col bg-main"
       >
         <Header />
         <motion.main 

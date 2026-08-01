@@ -6,7 +6,7 @@ const Loading = ({ message = 'Loading...' }) => {
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#0f172a]"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-main"
     >
       {/* Premium Dual-Ring Spinner */}
       <div className="relative w-20 h-20 flex items-center justify-center">
@@ -20,7 +20,7 @@ const Loading = ({ message = 'Loading...' }) => {
         
         {/* Inner Ring - Rotates Counter-Clockwise */}
         <motion.div
-          className="absolute inset-2 rounded-full border-4 border-transparent border-b-primary-light border-l-primary-light/40"
+          className="absolute inset-2 rounded-full border-4 border-transparent border-b-primary border-l-primary/40"
           animate={{ rotate: -360 }}
           transition={{ duration: 1.8, repeat: Infinity, ease: "linear" }}
         />
@@ -38,7 +38,7 @@ const Loading = ({ message = 'Loading...' }) => {
       
       {/* Pulsing Loading Text */}
       <motion.p 
-        className="mt-8 text-lg font-medium text-gray-300 tracking-widest uppercase"
+        className="mt-8 text-lg font-medium text-main/80 tracking-widest uppercase"
         animate={{ opacity: [0.4, 1, 0.4] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
       >

@@ -13,10 +13,10 @@ const Button = ({
   const baseStyles = 'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-300 relative overflow-hidden group'
   
   const variants = {
-    primary: 'bg-primary text-white hover:bg-primary-dark shadow-[0_4px_14px_0_rgba(6,182,212,0.39)] hover:shadow-[0_6px_20px_rgba(6,182,212,0.5)] border border-transparent',
-    secondary: 'bg-[#334155] text-white hover:bg-[#475569] shadow-lg border border-white/10',
-    outline: 'border-2 border-primary text-primary hover:bg-primary hover:text-white bg-transparent',
-    ghost: 'text-primary hover:bg-primary/10 hover:text-primary-light'
+    primary: 'bg-primary text-white hover:bg-primary-dark shadow-lg shadow-primary/20 hover:shadow-primary/30 border border-transparent',
+    secondary: 'bg-card text-primary hover:bg-primary/5 shadow-md border border-primary/20',
+    outline: 'border-2 border-primary text-primary hover:bg-primary/10 hover:border-primary bg-transparent',
+    ghost: 'text-primary hover:bg-primary/10'
   }
   
   const sizes = {

@@ -49,16 +49,16 @@ const TilesCalculator = () => {
 
   return (
     <Layout seo={{ title: 'Tiles Calculator - Premium Tiles', description: 'Calculate how many tiles you need for your project' }}>
-      <section className="relative py-32 bg-[#0f172a] overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+      <section className="relative py-32 bg-main overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
           <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=1920" alt="Calculator" className="w-full h-full object-cover" />
         </div>
         <Container className="relative z-10 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-3xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-bold text-white mb-6">
+            <h1 className="text-5xl md:text-6xl font-bold text-main mb-6">
               Tile <span className="text-primary">Calculator</span>
             </h1>
-            <p className="text-xl text-gray-300">
+            <p className="text-xl text-primary/70">
               Estimate how many tiles you need for your project
             </p>
           </motion.div>
@@ -74,33 +74,33 @@ const TilesCalculator = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="text-3xl font-bold text-white mb-6">Calculate Your Requirements</h2>
-              <p className="text-gray-400 mb-8">
+              <h2 className="text-3xl font-bold text-main mb-6">Calculate Your Requirements</h2>
+              <p className="text-primary/70 mb-8">
                 Enter your room dimensions and select your tile size to estimate how many tiles you'll need.
               </p>
               
-              <form onSubmit={calculateTiles} className="space-y-6 bg-[#1e293b] p-8 rounded-2xl border border-white/5 card-shadow">
+              <form onSubmit={calculateTiles} className="space-y-6 bg-card p-8 rounded-2xl border border-primary/10 card-shadow">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Room Length (m)</label>
+                    <label className="block text-sm font-medium text-main mb-2">Room Length (m)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={roomDimensions.length}
                       onChange={(e) => setRoomDimensions({ ...roomDimensions, length: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#0f172a] border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary text-white placeholder-gray-500 transition-all"
+                      className="w-full px-4 py-3 bg-input border border-primary/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-main placeholder-primary/50 transition-all"
                       placeholder="e.g. 5.5"
                       required
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-gray-300 mb-2">Room Width (m)</label>
+                    <label className="block text-sm font-medium text-main mb-2">Room Width (m)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={roomDimensions.width}
                       onChange={(e) => setRoomDimensions({ ...roomDimensions, width: e.target.value })}
-                      className="w-full px-4 py-3 bg-[#0f172a] border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary text-white placeholder-gray-500 transition-all"
+                      className="w-full px-4 py-3 bg-input border border-primary/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-main placeholder-primary/50 transition-all"
                       placeholder="e.g. 4.2"
                       required
                     />
@@ -108,21 +108,21 @@ const TilesCalculator = () => {
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">Tile Size</label>
+                  <label className="block text-sm font-medium text-main mb-2">Tile Size</label>
                   <select
                     value={tileSize}
                     onChange={(e) => setTileSize(e.target.value)}
-                    className="w-full px-4 py-3 bg-[#0f172a] border border-white/10 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary text-white transition-all appearance-none cursor-pointer"
+                    className="w-full px-4 py-3 bg-input border border-primary/20 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-main transition-all appearance-none cursor-pointer"
                   >
-                    <option value="200x1200">200 x 1200 mm</option>
-                    <option value="600x600">600 x 600 mm</option>
-                    <option value="600x1200">600 x 1200 mm</option>
-                    <option value="800x1600">800 x 1600 mm</option>
+                    <option value="200x1200" className="text-main">200 x 1200 mm</option>
+                    <option value="600x600" className="text-main">600 x 600 mm</option>
+                    <option value="600x1200" className="text-main">600 x 1200 mm</option>
+                    <option value="800x1600" className="text-main">800 x 1600 mm</option>
                   </select>
                 </div>
                 
                 <div>
-                  <label className="block text-sm font-medium text-gray-300 mb-2">
+                  <label className="block text-sm font-medium text-main mb-2">
                     Waste Percentage: <span className="text-primary font-bold">{wastePercentage}%</span>
                   </label>
                   <input
@@ -131,9 +131,9 @@ const TilesCalculator = () => {
                     max="15"
                     value={wastePercentage}
                     onChange={(e) => setWastePercentage(e.target.value)}
-                    className="w-full h-2 bg-[#0f172a] rounded-lg appearance-none cursor-pointer accent-primary"
+                    className="w-full h-2 bg-primary/10 rounded-lg appearance-none cursor-pointer accent-primary"
                   />
-                  <p className="text-gray-500 text-xs mt-2">
+                  <p className="text-primary/60 text-xs mt-2">
                     Recommended: 5-10% for regular layouts, 10-15% for complex patterns
                   </p>
                 </div>
@@ -151,8 +151,8 @@ const TilesCalculator = () => {
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
             >
-              <div className="bg-[#1e293b] rounded-2xl p-8 border border-white/5 card-shadow h-full flex flex-col">
-                <h3 className="text-2xl font-bold text-white mb-6">Calculation Results</h3>
+              <div className="bg-card rounded-2xl p-8 border border-primary/10 card-shadow h-full flex flex-col">
+                <h3 className="text-2xl font-bold text-main mb-6">Calculation Results</h3>
                 
                 <AnimatePresence mode="wait">
                   {result ? (
@@ -163,19 +163,19 @@ const TilesCalculator = () => {
                       exit={{ opacity: 0, y: -10 }}
                       className="space-y-6 flex-grow"
                     >
-                      <div className="bg-primary/10 border border-primary/20 p-6 rounded-xl space-y-4">
+                      <div className="bg-primary/5 border border-primary/20 p-6 rounded-xl space-y-4">
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Room Area</span>
-                          <span className="font-bold text-white text-lg">{result.roomArea} m²</span>
+                          <span className="text-primary/70">Room Area</span>
+                          <span className="font-bold text-main text-lg">{result.roomArea} m²</span>
                         </div>
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Tile Area</span>
-                          <span className="font-bold text-white">{result.tileArea} m²</span>
+                          <span className="text-primary/70">Tile Area</span>
+                          <span className="font-bold text-main">{result.tileArea} m²</span>
                         </div>
-                        <div className="h-px bg-white/10" />
+                        <div className="h-px bg-primary/10" />
                         <div className="flex justify-between items-center">
-                          <span className="text-gray-400">Tiles Needed (Base)</span>
-                          <span className="font-bold text-white">{result.tilesNeeded}</span>
+                          <span className="text-primary/70">Tiles Needed (Base)</span>
+                          <span className="font-bold text-main">{result.tilesNeeded}</span>
                         </div>
                         <div className="flex justify-between items-center pt-2">
                           <span className="text-primary font-semibold">Total Tiles (with {result.wastePercentage}% waste)</span>
@@ -183,11 +183,11 @@ const TilesCalculator = () => {
                         </div>
                       </div>
                       
-                      <div className="bg-[#0f172a] p-6 rounded-xl border border-white/5">
-                        <h4 className="font-bold text-white mb-3 flex items-center gap-2">
+                      <div className="bg-main p-6 rounded-xl border border-primary/10">
+                        <h4 className="font-bold text-main mb-3 flex items-center gap-2">
                           <Ruler size={18} className="text-primary" /> Important Notes
                         </h4>
-                        <ul className="list-disc pl-5 space-y-2 text-gray-400 text-sm">
+                        <ul className="list-disc pl-5 space-y-2 text-primary/70 text-sm">
                           <li>These calculations are estimates only</li>
                           <li>Actual requirements may vary based on layout and pattern</li>
                           <li>Always order 5-10% extra for cuts and future repairs</li>
@@ -195,7 +195,7 @@ const TilesCalculator = () => {
                         </ul>
                       </div>
                       
-                      <Button variant="outline" className="w-full border-white/10 hover:bg-white/5 text-gray-300" onClick={() => setResult(null)}>
+                      <Button variant="outline" className="w-full border-primary/20 hover:bg-primary/5 text-primary" onClick={() => setResult(null)}>
                         <RefreshCcw size={18} className="mr-2" />
                         Reset Calculator
                       </Button>
@@ -208,10 +208,10 @@ const TilesCalculator = () => {
                       exit={{ opacity: 0 }}
                       className="text-center py-12 flex-grow flex flex-col items-center justify-center"
                     >
-                      <div className="w-20 h-20 bg-[#0f172a] rounded-full flex items-center justify-center mb-4 border border-white/5">
-                        <Calculator className="w-10 h-10 text-gray-500" />
+                      <div className="w-20 h-20 bg-main rounded-full flex items-center justify-center mb-4 border border-primary/10">
+                        <Calculator className="w-10 h-10 text-primary/60" />
                       </div>
-                      <p className="text-gray-400">Enter your room dimensions to see the calculation results</p>
+                      <p className="text-primary/70">Enter your room dimensions to see the calculation results</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -237,13 +237,13 @@ const TilesCalculator = () => {
                 viewport={{ once: true, margin: "-50px" }}
                 transition={{ delay: i * 0.1 }}
                 whileHover={{ y: -5 }}
-                className="bg-[#1e293b] p-8 rounded-2xl border border-white/5 card-shadow"
+                className="bg-card p-8 rounded-2xl border border-primary/10 card-shadow"
               >
-                <div className="w-14 h-14 bg-primary/20 border border-primary/30 rounded-xl flex items-center justify-center mb-6">
+                <div className="w-14 h-14 bg-primary/10 border border-primary/20 rounded-xl flex items-center justify-center mb-6">
                   <step.icon className="text-primary" size={28} />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-3">{step.title}</h3>
-                <p className="text-gray-400 leading-relaxed">{step.desc}</p>
+                <h3 className="text-xl font-bold text-main mb-3">{step.title}</h3>
+                <p className="text-primary/70 leading-relaxed">{step.desc}</p>
               </motion.div>
             ))}
           </div>

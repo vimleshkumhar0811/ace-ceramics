@@ -40,6 +40,8 @@ import AdminLogin from './pages/admin/Login'
 import AdminDashboard from './pages/admin/Dashboard'
 import AdminProducts from './pages/admin/Products'
 import AdminInquiries from './pages/admin/Inquiries'
+import CompanyStats from './pages/admin/CompanyStats'
+import Categories from './pages/admin/Categories'
 
 // Protected Route Component
 const ProtectedRoute = ({ children }) => {
@@ -116,6 +118,22 @@ function App() {
         element={
           <ProtectedRoute>
             <AdminInquiries />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/admin/company-stats" 
+        element={
+          <ProtectedRoute>
+            <CompanyStats />
+          </ProtectedRoute>
+        } 
+      />
+      <Route 
+        path="/admin/categories" 
+        element={
+          <ProtectedRoute>
+            <Categories />
           </ProtectedRoute>
         } 
       />

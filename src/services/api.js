@@ -1,9 +1,100 @@
 import { supabase, TABLES } from './supabase'
 
 export const api = {
-  // === PRODUCTS ===
+  // === COMPANY STATS ===
+  getCompanyStats: async () => {
+    const { data, error } = await supabase
+      .from(TABLES.COMPANY_STATS)
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(1)
+      .single()
+    
+    if (error) {
+      console.error('Error fetching company stats:', error)
+      return null
+    }
+    return data
+  },
+
+  updateCompanyStats: async (statsData) => {
+    const { id, created_at, updated_at, ...updateData } = statsData;
+    const cleanData = Object.fromEntries(
+      Object.entries(updateData).filter(([key, value]) => key && key.trim() !== '')
+    );
+    
+    const { data, error } = await supabase
+      .from(TABLES.COMPANY_STATS)
+      .update(cleanData)
+      .eq('id', 1)
+      .select()
+      .single()
+    
+    if (error) {
+      console.error('Error updating company stats:', error)
+      throw error
+    }
+    return data
+  },
+
+  // === CATEGORIES CRUD ===
+  getCategories: async () => {
+    const { data, error } = await supabase
+      .from(TABLES.CATEGORIES)
+      .select('*')
+      .order('name', { ascending: true })
+    
+    if (error) {
+      console.error('Error fetching categories:', error)
+      return []
+    }
+    return data || []
+  },
+
+  createCategory: async (categoryData) => {
+    const { data, error } = await supabase
+      .from(TABLES.CATEGORIES)
+      .insert([categoryData])
+      .select()
+      .single()
+    
+    if (error) {
+      console.error('Error creating category:', error)
+      throw error
+    }
+    return data
+  },
+
+  updateCategory: async (id, categoryData) => {
+    const { data, error } = await supabase
+      .from(TABLES.CATEGORIES)
+      .update(categoryData)
+      .eq('id', id)
+      .select()
+      .single()
+    
+    if (error) {
+      console.error('Error updating category:', error)
+      throw error
+    }
+    return data
+  },
+
+  deleteCategory: async (id) => {
+    const { error } = await supabase
+      .from(TABLES.CATEGORIES)
+      .delete()
+      .eq('id', id)
+    
+    if (error) {
+      console.error('Error deleting category:', error)
+      throw error
+    }
+    return true
+  },
+
+  // === PRODUCTS CRUD ===
   getProducts: async () => {
-    // Fetch products AND join with categories to get the category name
     const { data, error } = await supabase
       .from(TABLES.PRODUCTS)
       .select(`
@@ -17,12 +108,53 @@ export const api = {
       return []
     }
     
-    // Map the nested category object to a simple string for easier frontend use
     return (data || []).map(product => ({
       ...product,
       category: product.categories?.name || 'Uncategorized',
       category_slug: product.category_slug
     }))
+  },
+
+  createProduct: async (productData) => {
+    const { data, error } = await supabase
+      .from(TABLES.PRODUCTS)
+      .insert([productData])
+      .select()
+      .single()
+    
+    if (error) {
+      console.error('Error creating product:', error)
+      throw error
+    }
+    return data
+  },
+
+  updateProduct: async (id, productData) => {
+    const { data, error } = await supabase
+      .from(TABLES.PRODUCTS)
+      .update(productData)
+      .eq('id', id)
+      .select()
+      .single()
+    
+    if (error) {
+      console.error('Error updating product:', error)
+      throw error
+    }
+    return data
+  },
+
+  deleteProduct: async (id) => {
+    const { error } = await supabase
+      .from(TABLES.PRODUCTS)
+      .delete()
+      .eq('id', id)
+    
+    if (error) {
+      console.error('Error deleting product:', error)
+      throw error
+    }
+    return true
   },
 
   getProductById: async (id) => {
@@ -72,18 +204,51 @@ export const api = {
     }))
   },
 
-  // === CATEGORIES ===
-  getCategories: async () => {
-    const { data, error } = await supabase
-      .from(TABLES.CATEGORIES)
-      .select('*')
-      .order('name', { ascending: true })
-    
+  // === IMAGE UPLOAD ===
+  uploadImage: async (file, bucket = 'products') => {
+    const fileExt = file.name.split('.').pop()
+    const fileName = `${Math.random().toString(36).substring(2)}-${Date.now()}.${fileExt}`
+    const filePath = `${fileName}`
+
+    const { data, error } = await supabase.storage
+      .from(bucket)
+      .upload(filePath, file, {
+        cacheControl: '3600',
+        upsert: false
+      })
+
     if (error) {
-      console.error('Error fetching categories:', error)
-      return []
+      console.error('Error uploading image:', error)
+      throw error
     }
-    return data || []
+
+    // Get public URL
+    const { data: { publicUrl } } = supabase.storage
+      .from(bucket)
+      .getPublicUrl(filePath)
+
+    return publicUrl
+  },
+
+  deleteImage: async (imageUrl, bucket = 'products') => {
+    try {
+      // Extract file path from URL
+      const urlParts = imageUrl.split('/')
+      const filePath = urlParts[urlParts.length - 1]
+      
+      const { error } = await supabase.storage
+        .from(bucket)
+        .remove([filePath])
+
+      if (error) {
+        console.error('Error deleting image:', error)
+        throw error
+      }
+      return true
+    } catch (err) {
+      console.error('Error in deleteImage:', err)
+      return false
+    }
   },
 
   // === INQUIRIES ===
@@ -95,7 +260,7 @@ export const api = {
         email: formData.email,
         phone: formData.phone || null,
         company: formData.company || null,
-        product_interest: formData.product || null,
+        product_interest: formData.product_interest || 'General',
         message: formData.message,
         status: 'new'
       }])
@@ -135,41 +300,49 @@ export const api = {
     return data[0]
   },
 
-  // === ADMIN AUTH ===
- login: async (email, password) => {
-  try {
-    // 1. Try to fetch the user
-    const { data, error } = await supabase
-      .from(TABLES.ADMIN_USERS)
-      .select('*')
-      .eq('email', email)
-      .single() // This throws PGRST116 if not found
+  deleteInquiry: async (id) => {
+    const { error } = await supabase
+      .from(TABLES.INQUIRIES)
+      .delete()
+      .eq('id', id)
     
-    // 2. Handle the "Not Found" error specifically
-    if (error && error.code === 'PGRST116') {
-      return { success: false, error: 'User not found' }
-    }
-    
-    // 3. Handle other errors (like RLS permission issues)
     if (error) {
-      console.error('Supabase Error:', error)
-      return { success: false, error: 'Database error' }
+      console.error('Error deleting inquiry:', error)
+      throw error
     }
-    
-    // 4. Check Password (Plain text comparison for now)
-    if (data.password_hash !== password) {
-      return { success: false, error: 'Invalid password' }
+    return true
+  },
+
+  // === ADMIN AUTH ===
+  login: async (email, password) => {
+    try {
+      const { data, error } = await supabase
+        .from(TABLES.ADMIN_USERS)
+        .select('*')
+        .eq('email', email)
+        .single()
+      
+      if (error && error.code === 'PGRST116') {
+        return { success: false, error: 'User not found' }
+      }
+      
+      if (error) {
+        console.error('Supabase Error:', error)
+        return { success: false, error: 'Database error' }
+      }
+      
+      if (data.password_hash !== password) {
+        return { success: false, error: 'Invalid password' }
+      }
+      
+      return { 
+        success: true, 
+        user: { email: data.email, role: data.role } 
+      }
+      
+    } catch (err) {
+      console.error('Login Exception:', err)
+      return { success: false, error: 'Connection failed' }
     }
-    
-    // 5. Success
-    return { 
-      success: true, 
-      user: { email: data.email, role: data.role } 
-    }
-    
-  } catch (err) {
-    console.error('Login Exception:', err)
-    return { success: false, error: 'Connection failed' }
   }
-},
 }

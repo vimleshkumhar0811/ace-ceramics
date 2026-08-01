@@ -1,37 +1,41 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
+import { ArrowRight } from 'lucide-react'
 
 const CategoryCard = ({ category, index = 0 }) => {
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0.9 }}
-      whileInView={{ opacity: 1, scale: 1 }}
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      whileHover={{ scale: 1.05 }}
-      className="group relative overflow-hidden rounded-2xl aspect-square cursor-pointer border border-white/5"
+      transition={{ delay: index * 0.1, duration: 0.4 }}
+      whileHover={{ y: -5 }}
+      className="group relative overflow-hidden rounded-2xl bg-card border border-primary/10 hover:border-primary/30 hover:shadow-xl transition-all duration-300"
     >
-      <Link to={`/products?category=${category.slug}`}>
-        <img
-          src={category.image}
-          alt={category.name}
-          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent" />
-        <div className="absolute inset-0 flex items-end p-6">
-          <div>
-            <h3 className="text-2xl font-bold text-white mb-2">{category.name}</h3>
-            <motion.span 
-              initial={{ opacity: 0, x: -10 }}
-              whileHover={{ opacity: 1, x: 0 }}
-              className="inline-flex items-center text-primary-light font-medium opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-300"
-            >
-              Explore Collection
-              <svg className="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-              </svg>
-            </motion.span>
+      <Link 
+        to={`/products?category=${category.slug}`} 
+        className="block p-6 sm:p-8 h-full flex flex-col justify-between min-h-[160px] sm:min-h-[200px]"
+      >
+        {/* Top Section: Number/Icon and Title */}
+        <div>
+          <div className="w-12 h-12 bg-primary/5 rounded-xl flex items-center justify-center mb-4 group-hover:bg-primary/10 transition-colors duration-300">
+            <span className="text-primary font-bold text-lg">
+              {String(index + 1).padStart(2, '0')}
+            </span>
           </div>
+          
+          <h3 className="text-xl sm:text-2xl font-bold text-main group-hover:text-primary transition-colors duration-300">
+            {category.name}
+          </h3>
+        </div>
+        
+        {/* Bottom Section: Action Link */}
+        <div className="flex items-center text-primary font-medium mt-6 opacity-70 group-hover:opacity-100 transition-opacity duration-300">
+          <span className="text-sm sm:text-base">Explore Collection</span>
+          <ArrowRight 
+            size={18} 
+            className="ml-2 transform group-hover:translate-x-1 transition-transform duration-300" 
+          />
         </div>
       </Link>
     </motion.div>

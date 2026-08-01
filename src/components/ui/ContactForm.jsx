@@ -85,27 +85,27 @@ const ContactForm = () => {
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-gray-300 mb-2">
+        <label className="block text-sm font-semibold text-primary mb-2">
           Product Interest
         </label>
         <select
           name="product"
           value={formData.product}
           onChange={handleChange}
-          className="w-full px-4 py-3 bg-[#1e293b] border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white"
+          className="w-full px-4 py-3 bg-input border border-primary/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-primary transition-all appearance-none cursor-pointer"
         >
-          <option value="">Select a product category</option>
-          <option value="floor-tiles">Floor Tiles</option>
-          <option value="wall-tiles">Wall Tiles</option>
-          <option value="porcelain-tiles">Porcelain Tiles</option>
-          <option value="ceramic-tiles">Ceramic Tiles</option>
-          <option value="outdoor-tiles">Outdoor Tiles</option>
+          <option value="" className="text-primary">Select a product category</option>
+          <option value="floor-tiles" className="text-primary">Floor Tiles</option>
+          <option value="wall-tiles" className="text-primary">Wall Tiles</option>
+          <option value="porcelain-tiles" className="text-primary">Porcelain Tiles</option>
+          <option value="ceramic-tiles" className="text-primary">Ceramic Tiles</option>
+          <option value="outdoor-tiles" className="text-primary">Outdoor Tiles</option>
         </select>
       </div>
 
       <div>
-        <label className="block text-sm font-semibold text-gray-300 mb-2">
-          Message <span className="text-red-400">*</span>
+        <label className="block text-sm font-semibold text-primary mb-2">
+          Message <span className="text-primary/60">*</span>
         </label>
         <textarea
           name="message"
@@ -114,7 +114,7 @@ const ContactForm = () => {
           placeholder="Tell us about your requirements..."
           rows={5}
           required
-          className="w-full px-4 py-3 bg-[#1e293b] border border-white/10 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-white resize-none"
+          className="w-full px-4 py-3 bg-input border border-primary/20 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/30 focus:border-primary text-primary placeholder-primary/50 resize-none transition-all"
         />
       </div>
 
@@ -131,9 +131,12 @@ const ContactForm = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-[#1e293b] text-green-400 border border-green-500/20 rounded-lg"
+          className="p-4 bg-primary/10 text-primary border border-primary/30 rounded-lg flex items-center gap-3"
         >
-          Thank you! Your inquiry has been submitted successfully. We'll get back to you soon.
+          <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+          </svg>
+          <span className="text-sm font-medium">Thank you! Your inquiry has been submitted successfully. We'll get back to you soon.</span>
         </motion.div>
       )}
 
@@ -141,9 +144,12 @@ const ContactForm = () => {
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
-          className="p-4 bg-[#1e293b] text-red-400 border border-red-500/20 rounded-lg"
+          className="p-4 bg-primary/10 text-primary border border-primary/30 rounded-lg flex items-center gap-3"
         >
-          Something went wrong. Please try again later.
+          <svg className="w-5 h-5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+          </svg>
+          <span className="text-sm font-medium">Something went wrong. Please try again later.</span>
         </motion.div>
       )}
     </motion.form>
