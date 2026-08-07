@@ -159,16 +159,18 @@ const Header = () => {
       </div>
 
       {/* Mobile Menu */}
+            {/* Mobile Menu */}
       <AnimatePresence>
         {isMobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden bg-main border-t border-primary/10 overflow-hidden shadow-xl"
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            transition={{ duration: 0.2 }}
+            className="lg:hidden bg-main border-t border-primary/10 shadow-xl absolute left-0 right-0 z-40"
           >
-            <div className="px-4 py-6 space-y-3">
+            {/* Added max-h and overflow-y to ensure it's scrollable on small screens */}
+            <div className="px-4 py-6 space-y-3 max-h-[80vh] overflow-y-auto">
               {navLinks.map((link, index) => (
                 <motion.div
                   key={link.path}
@@ -187,11 +189,14 @@ const Header = () => {
                   >
                     {link.name}
                   </Link>
+                  
+                  {/* Dropdown Menu */}
                   {link.dropdown && (
                     <motion.div 
                       initial={{ opacity: 0, height: 0 }}
                       animate={{ opacity: 1, height: 'auto' }}
-                      className="ml-4 mt-2 space-y-2 border-l-2 border-primary/10 pl-4"
+                      exit={{ opacity: 0, height: 0 }}
+                      className="ml-4 mt-2 space-y-2 border-l-2 border-primary/10 pl-4 overflow-hidden"
                     >
                       {link.dropdown.map((item, idx) => (
                         <Link
@@ -207,6 +212,8 @@ const Header = () => {
                   )}
                 </motion.div>
               ))}
+              
+              {/* Get Quote Button */}
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -215,7 +222,7 @@ const Header = () => {
                 <Link
                   to="/contact-us"
                   onClick={() => setIsMobileMenuOpen(false)}
-                  className="block w-full mt-4 bg-gradient-to-r from-primary to-primary-dark text-white px-6 py-3.5 rounded-xl font-medium text-center shadow-lg"
+                  className="block w-full mt-4 bg-primary text-white px-6 py-3.5 rounded-xl font-medium text-center shadow-lg hover:bg-primary-dark transition-colors"
                 >
                   Get Quote
                 </Link>
