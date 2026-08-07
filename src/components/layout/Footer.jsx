@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Facebook, Instagram, Linkedin, Twitter, Globe, ChevronRight } from 'lucide-react'
 import { companyInfo } from '../../data/mockData'
-import logo from '/src/assets/images/logo.png'
+import logo from '/src/assets/images/logo.jpg'
 
 const Footer = () => {
   const currentYear = new Date().getFullYear()
@@ -29,7 +29,7 @@ const Footer = () => {
   ]
 
   return (
-    <footer className="bg-main border-t border-primary/20">
+    <footer className="bg-primary">
       {/* Main Footer Content */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 lg:gap-12">
@@ -42,7 +42,7 @@ const Footer = () => {
             className="sm:col-span-2 lg:col-span-4 space-y-6"
           >
             <Link to="/" className="flex items-center space-x-3 group w-fit">
-              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:shadow-primary/20 transition-all duration-300 flex-shrink-0 overflow-hidden">
+              <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:shadow-white/20 transition-all duration-300 flex-shrink-0 overflow-hidden">
                 <img
                   src={logo}
                   alt="Ace Ceramic Logo"
@@ -50,11 +50,11 @@ const Footer = () => {
                 />
               </div>
               <div>
-                <h3 className="text-xl font-bold text-primary tracking-tight">{companyInfo.name}</h3>
+                <h3 className="text-xl font-bold text-white tracking-tight">{companyInfo.name}</h3>
               </div>
             </Link>
             
-            <p className="text-primary/70 leading-relaxed text-sm lg:text-base">
+            <p className="text-white/80 leading-relaxed text-sm lg:text-base">
               Leading manufacturer and global exporter of premium ceramic, porcelain, and floor tiles. 
               Crafting excellence and transforming spaces worldwide since 2009.
             </p>
@@ -73,7 +73,7 @@ const Footer = () => {
                   aria-label={social.label}
                   whileHover={{ scale: 1.1, y: -3 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-main border border-primary/20 flex items-center justify-center text-primary/70 hover:bg-primary/5 hover:text-primary hover:border-primary/40 hover:shadow-primary/20 transition-all duration-300"
+                  className="w-10 h-10 lg:w-11 lg:h-11 rounded-xl bg-white/10 border border-white/20 flex items-center justify-center text-white/80 hover:bg-white/20 hover:text-white hover:border-white/40 transition-all duration-300"
                 >
                   <social.icon size={20} />
                 </motion.a>
@@ -97,14 +97,14 @@ const Footer = () => {
                 transition={{ delay: (index + 1) * 0.1 }}
                 className={colSpanClass}
               >
-                <h4 className="text-lg font-bold text-primary mb-6 relative inline-block">
+                <h4 className="text-lg font-bold text-white mb-6 relative inline-block">
                   {section.title}
                   <motion.span 
                     initial={{ width: 0 }}
                     whileInView={{ width: 32 }}
                     viewport={{ once: true }}
                     transition={{ delay: (index + 1) * 0.1 + 0.3, duration: 0.5 }}
-                    className="absolute -bottom-2 left-0 h-1 bg-primary rounded-full"
+                    className="absolute -bottom-2 left-0 h-1 bg-white rounded-full"
                   />
                 </h4>
                 <ul className="space-y-3">
@@ -118,14 +118,14 @@ const Footer = () => {
                     >
                       <Link 
                         to={link.path} 
-                        className="group flex items-center text-primary/70 hover:text-primary transition-all duration-300 text-sm py-1"
+                        className="group flex items-center text-white/70 hover:text-white transition-all duration-300 text-sm py-1"
                       >
                         <motion.div
                           initial={{ opacity: 0, x: -10, width: 0 }}
                           whileHover={{ opacity: 1, x: 0, width: 14 }}
                           className="mr-0 group-hover:mr-2 transition-all duration-300 flex-shrink-0"
                         >
-                          <ChevronRight size={14} />
+                          <ChevronRight size={14} className="text-white" />
                         </motion.div>
                         {link.name}
                       </Link>
@@ -143,26 +143,26 @@ const Footer = () => {
         initial={{ opacity: 0 }}
         whileInView={{ opacity: 1 }}
         viewport={{ once: true }}
-        className="border-t border-primary/20 bg-main"
+        className="border-t border-white/20 bg-primary/90"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
-            <p className="text-primary/60 text-xs sm:text-sm">
-              © {currentYear} <span className="text-primary/90">{companyInfo.name}</span>. All rights reserved.
+            <p className="text-white/60 text-xs sm:text-sm">
+              © {currentYear} <span className="text-white/90">{companyInfo.name}</span>. All rights reserved.
             </p>
             
             <div className="flex flex-col sm:flex-row items-center gap-3 sm:gap-6 w-full md:w-auto">
-              <div className="flex items-center justify-center gap-2 text-primary/60 text-xs">
+              <div className="flex items-center justify-center gap-2 text-white/60 text-xs">
                 <Globe size={14} className="flex-shrink-0" />
                 <span>Exporting to 50+ Countries Worldwide</span>
               </div>
               
               {/* Responsive Divider */}
-              <div className="h-px w-full sm:h-4 sm:w-px bg-primary/20"></div>
+              <div className="h-px w-full sm:h-4 sm:w-px bg-white/20"></div>
               
               <div className="flex flex-wrap justify-center gap-x-6 gap-y-2 text-xs sm:text-sm">
-                <Link to="/privacy" className="text-primary/60 hover:text-primary transition-colors">Privacy Policy</Link>
-                <Link to="/terms" className="text-primary/60 hover:text-primary transition-colors">Terms of Service</Link>
+                <Link to="/privacy" className="text-white/60 hover:text-white transition-colors">Privacy Policy</Link>
+                <Link to="/terms" className="text-white/60 hover:text-white transition-colors">Terms of Service</Link>
               </div>
             </div>
           </div>

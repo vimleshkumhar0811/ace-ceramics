@@ -3,7 +3,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ChevronDown } from 'lucide-react'
 import { companyInfo } from '../../data/mockData'
-import logo from '/src/assets/images/logo.png'
+import logo from '/src/assets/images/logo.jpg'
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -43,7 +43,8 @@ const Header = () => {
     },
     { name: 'Global', path: '/across-the-globe' },
     { name: 'Blogs', path: '/blogs' },
-    { name: 'Contact', path: '/contact-us' }
+    { name: 'Contact', path: '/contact-us' },
+    { name: 'E-Catalogue', path: '/e-catalogue' }
   ]
 
   return (

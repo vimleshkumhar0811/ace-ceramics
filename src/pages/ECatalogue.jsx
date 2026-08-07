@@ -9,21 +9,32 @@ import bannerImage1 from '/src/assets/images/11.jpeg'
 import bannerImage2 from '/src/assets/images/12.jpeg'
 
 const ECatalogue = () => {
+  // Featured Catalogues (Keep existing picture format)
   const catalogues = [
     {
       id: 1,
       title: 'Ace Tiles Adhesive',
       description: 'Premium quality tile adhesive solutions for strong, durable, and long-lasting bonding.',
-      image: bannerImage1, // Construction/adhesive related image
-      file: '/Ace.pdf' // Must be placed in the 'public' folder
+      image: bannerImage1,
+      file: '/Ace.pdf' // Place in 'public' folder
     },
     {
       id: 2,
       title: 'Ansa Tiles Adhesive Catalogue',
       description: 'Comprehensive range of Ansa tile adhesives designed for all your construction and renovation needs.',
-      image: bannerImage2, // Construction related image
-      file: '/Ansa.pdf' // Must be placed in the 'public' folder
+      image: bannerImage2,
+      file: '/Ansa.pdf' // Place in 'public' folder
     }
+  ]
+
+  // Additional PDFs (Simple list format, no pictures)
+  // Just update the 'title' and 'file' name to match your actual PDFs in the 'public' folder
+  const additionalCatalogues = [
+    { id: 3, title: 'PUNCH 16X16', file: '/punch.pdf' },
+    { id: 4, title: 'PLAIN 16X16', file: '/plain.pdf' },
+    { id: 5, title: 'ACE WALL', file: '/ace-wall.pdf' },
+    { id: 6, title: 'ACE KITCHEN', file: '/ace-kitchen.pdf' },
+    { id: 7, title: 'ACE ELEVATION', file: '/ace-elevation.pdf' },
   ]
 
   return (
@@ -45,11 +56,11 @@ const ECatalogue = () => {
       <Section bgColor="main">
         <Container>
           <div className="text-center mb-12">
-            <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">Our Resources</p>
+            <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">Featured Resources</p>
             <h2 className="text-4xl font-bold text-main">Download Our Collections</h2>
           </div>
 
-          {/* Catalogue Grid - 2 Columns for perfect spacing with only 2 items */}
+          {/* Featured Catalogue Grid - 2 Columns */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16 max-w-5xl mx-auto">
             {catalogues.map((catalogue, index) => (
               <motion.div
@@ -63,7 +74,6 @@ const ECatalogue = () => {
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
                   <img src={catalogue.image} alt={catalogue.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-                  {/* <div className="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/40 to-transparent" /> */}
                   <div className="absolute bottom-0 left-0 right-0 p-6">
                     <div className="flex items-center gap-2 mb-2">
                       <FileText className="text-white" size={20} />
@@ -75,7 +85,6 @@ const ECatalogue = () => {
                 
                 <div className="p-6 flex flex-col flex-grow">
                   <p className="text-primary/70 text-sm mb-6 flex-grow">{catalogue.description}</p>
-                  
                   <a 
                     href={catalogue.file} 
                     download 
@@ -88,6 +97,43 @@ const ECatalogue = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* Additional PDFs List - Simple format, no pictures */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="border-t border-primary/10 pt-12 mb-16"
+          >
+            <h3 className="text-2xl font-bold text-main mb-8 text-center">Additional Resources</h3>
+            <div className="max-w-4xl mx-auto space-y-3">
+              {additionalCatalogues.map((pdf, index) => (
+                <motion.a
+                  key={pdf.id}
+                  href={pdf.file}
+                  download
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  className="flex items-center justify-between p-4 bg-card border border-primary/10 rounded-xl hover:border-primary/30 hover:bg-primary/5 transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-10 h-10 bg-primary/10 rounded-lg flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300">
+                      <FileText size={20} />
+                    </div>
+                    <span className="font-semibold text-main group-hover:text-primary transition-colors duration-300">
+                      {pdf.title}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-2 text-primary font-medium text-sm">
+                    <span className="hidden sm:inline">Download</span>
+                    <Download size={18} className="group-hover:translate-y-0.5 transition-transform duration-300" />
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
 
           {/* Info Section */}
           <div className="bg-card rounded-2xl p-8 md:p-12 border border-primary/10 card-shadow mb-16">
@@ -111,9 +157,9 @@ const ECatalogue = () => {
               <div>
                 <h3 className="text-2xl font-bold text-main mb-6">How to Use Our Catalogues</h3>
                 <ol className="list-decimal pl-5 space-y-4 text-primary/80">
-                  <li>Click the download button above to save the PDF to your device.</li>
+                  <li>Click the download button to save the PDF to your device.</li>
                   <li>Open the file using any standard PDF reader (e.g., Adobe Acrobat).</li>
-                  <li>Browse through the collection using the built-in navigation menu or thumbnails.</li>
+                  <li>Browse through the collection using the built-in navigation menu.</li>
                   <li>Note down the product codes and specifications for your inquiry.</li>
                   <li>Contact our sales team for samples, pricing, and ordering information.</li>
                 </ol>
@@ -128,7 +174,6 @@ const ECatalogue = () => {
             <Link to="/contact-us">
               <Button size="lg">
                 Get Personalized Help 
-              
               </Button>
             </Link>
           </div>

@@ -73,7 +73,7 @@ const Dashboard = () => {
             <div className="flex justify-between items-center">
               <h1 className="text-xl sm:text-2xl font-bold text-main">Admin Dashboard</h1>
               <Button variant="outline" onClick={handleLogout} size="sm" className="border-primary/20 hover:bg-primary/5 text-primary">
-                <span className="hidden sm:inline">Logout</span>
+                <span className=" sm:inline">Logout</span>
               </Button>
             </div>
           </div>
