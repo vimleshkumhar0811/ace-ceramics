@@ -35,6 +35,9 @@ const ECatalogue = () => {
     { id: 5, title: 'ACE WALL', file: '/ace-wall.pdf' },
     { id: 6, title: 'ACE KITCHEN', file: '/ace-kitchen.pdf' },
     { id: 7, title: 'ACE ELEVATION', file: '/ace-elevation.pdf' },
+    { id: 8, title: 'PUNCH 16X16 (New)', file: '/punch_16.pdf' },
+    { id: 9, title: 'PLAIN 16X16 (New)', file: '/plain_16.pdf' },
+    { id: 10, title: 'LT-DK 16X16', file: '/lt-dk_16.pdf' }
   ]
 
   return (
