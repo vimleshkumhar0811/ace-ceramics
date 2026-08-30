@@ -40,6 +40,13 @@ const ECatalogue = () => {
     { id: 10, title: 'LT-DK 16X16', file: '/lt-dk_16.pdf' }
   ]
 
+  // NEW: 16×16 Specific Catalogues Section
+  const catalogues16x16 = [
+    { id: 11, title: 'PUNCH 16×16 (New)', file: '/PUNCH_16X16_new.pdf' },
+    { id: 12, title: 'PLAIN 16×16 (New)', file: '/PLAIN_16X16_new.pdf' },
+    { id: 13, title: 'LT-DK 16×16 (New)', file: '/LT-DK_16X16_new.pdf' }
+  ]
+
   return (
     <Layout seo={{ title: 'E-Catalogue - Premium Tiles', description: 'Download our digital catalogues for tile collections and adhesives' }}>
       <section className="relative py-32 bg-main overflow-hidden">
@@ -138,6 +145,52 @@ const ECatalogue = () => {
             </div>
           </motion.div>
 
+          {/* NEW: 16×16 Catalogues Section */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="border-t border-primary/10 pt-12 mb-16"
+          >
+            <div className="text-center mb-8">
+              <p className="text-primary font-semibold text-sm uppercase tracking-wider mb-2">Special Collection</p>
+              <h3 className="text-3xl font-bold text-main">16×16 Catalogues</h3>
+              <p className="text-primary/70 mt-2">Download our latest 16×16 tile collection catalogues</p>
+            </div>
+            <div className="max-w-4xl mx-auto space-y-3">
+              {catalogues16x16.map((pdf, index) => (
+                <motion.a
+                  key={pdf.id}
+                  href={pdf.file}
+                  download
+                  initial={{ opacity: 0, x: -10 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="flex items-center justify-between p-5 bg-gradient-to-r from-primary/5 to-primary/10 border border-primary/20 rounded-xl hover:border-primary/40 hover:shadow-lg transition-all group"
+                >
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-primary rounded-lg flex items-center justify-center text-white group-hover:bg-primary-dark transition-colors duration-300 shadow-lg">
+                      <FileText size={24} />
+                    </div>
+                    <div>
+                      <span className="font-bold text-main text-lg group-hover:text-primary transition-colors duration-300">
+                        {pdf.title}
+                      </span>
+                      <p className="text-xs text-primary/60 mt-0.5">PDF Document • 16×16 Collection</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <span className="hidden sm:inline text-primary font-semibold text-sm">Download</span>
+                    <div className="w-10 h-10 bg-primary text-white rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-md">
+                      <Download size={20} />
+                    </div>
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+
           {/* Info Section */}
           <div className="bg-card rounded-2xl p-8 md:p-12 border border-primary/10 card-shadow mb-16">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
@@ -177,6 +230,7 @@ const ECatalogue = () => {
             <Link to="/contact-us">
               <Button size="lg">
                 Get Personalized Help 
+                <ArrowRight size={18} className="ml-2" />
               </Button>
             </Link>
           </div>

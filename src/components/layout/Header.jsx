@@ -24,15 +24,8 @@ const Header = () => {
 
   const navLinks = [
     { name: 'Home', path: '/' },
-    { 
-      name: 'About', 
-      path: '/about',
-      dropdown: [
-        { name: 'Company Profile', path: '/company-profile' },
-        { name: 'Infrastructure', path: '/infrastructure' }
-      ]
-    },
-    { 
+    { name: 'Global', path: '/across-the-globe' },
+       { 
       name: 'Collection', 
       path: '/products',
       dropdown: [
@@ -41,10 +34,18 @@ const Header = () => {
         { name: 'By Space', path: '/products?filter=space' }
       ]
     },
-    { name: 'Global', path: '/across-the-globe' },
+    { name: 'E-Catalogue', path: '/e-catalogue' },
     { name: 'Blogs', path: '/blogs' },
+    { 
+      name: 'About', 
+      path: '/about',
+      // dropdown: [
+        // { name: 'Company Profile', path: '/company-profile' },
+        // { name: 'Infrastructure', path: '/infrastructure' }
+      // ]
+    },
+ 
     { name: 'Contact', path: '/contact-us' },
-    { name: 'E-Catalogue', path: '/e-catalogue' }
   ]
 
   return (

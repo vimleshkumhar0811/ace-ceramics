@@ -10,8 +10,8 @@ const Footer = () => {
   const footerLinks = {
     company: [
       { name: 'About Us', path: '/about' },
-      { name: 'Company Profile', path: '/company-profile' },
-      { name: 'Infrastructure', path: '/infrastructure' },
+      // { name: 'Company Profile', path: '/company-profile' },
+      // { name: 'Infrastructure', path: '/infrastructure' },
       { name: 'Our Products', path: '/products' },
       { name: 'Contact', path: '/contact-us' }
     ],
